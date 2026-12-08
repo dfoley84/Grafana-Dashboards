@@ -28,381 +28,6 @@
   "cursorSync": "Off",
   "editable": true,
   "elements": {
-    "panel-11": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "pgwatch_backends_longest_tx_seconds{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "Longest running transaction in seconds",
-        "id": 11,
-        "links": [],
-        "title": "Longest transaction",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "bars",
-                  "fillOpacity": 100,
-                  "gradientMode": "opacity",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                },
-                "unit": "s"
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "lastNotNull",
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Max",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-12": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "pgwatch_backends_active{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "Number of active database sessions",
-        "id": 12,
-        "links": [],
-        "title": "Active sessions",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 0,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "decimals": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "lastNotNull",
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Max",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-19": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "pgwatch_kpi_active_backends{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "active — backend is currently active",
-        "id": 19,
-        "links": [],
-        "title": "Active sessions",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "bars",
-                  "fillOpacity": 100,
-                  "gradientMode": "opacity",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 3,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "decimals": 0,
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                },
-                "unit": "short"
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "lastNotNull",
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Max",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
     "panel-2": {
       "kind": "Panel",
       "spec": {
@@ -414,6 +39,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -421,12 +47,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_xact_commit{dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_xact_rollback{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_xact_commit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_xact_rollback{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -441,6 +66,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -525,8 +151,1129 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
+        }
+      }
+    },
+    "panel-4": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "pgwatch_db_stats_numbackends{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Number of active database connections",
+        "id": 4,
+        "links": [],
+        "title": "Total sessions (numbackends)",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 0,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "decimals": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "lastNotNull",
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Max",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-5": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_calls{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Based on pg_stat_statements.calls",
+        "id": 5,
+        "links": [],
+        "title": "QPS (queries per second)",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 20,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "decimals": 0,
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                },
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Mean",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-7": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_total_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])) / sum by (source_region, dbname) (rate(pgwatch_stat_statements_calls{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Average query execution time",
+        "id": 7,
+        "links": [],
+        "title": "Average query runtime",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 0,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "decimals": 1,
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                },
+                "unit": "ms"
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "mean",
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Mean",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-8": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (pgwatch_backends_active{source_region=~\"$source_region\",dbname=~\"$dbname\"})",
+                      "legendFormat": "{{source_region}} / {{dbname}} - active"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "B",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (pgwatch_backends_idle{source_region=~\"$source_region\",dbname=~\"$dbname\"})",
+                      "legendFormat": "{{source_region}} / {{dbname}} - idle"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "C",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (pgwatch_backends_idleintransaction{source_region=~\"$source_region\",dbname=~\"$dbname\"})",
+                      "legendFormat": "{{source_region}} / {{dbname}} - idle in transaction"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "D",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (pgwatch_backends_waiting{source_region=~\"$source_region\",dbname=~\"$dbname\"})",
+                      "legendFormat": "{{source_region}} / {{dbname}} - waiting"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Database connection states breakdown",
+        "id": 8,
+        "links": [],
+        "title": "Backend states",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 10,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "normal"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [],
+                "displayMode": "list",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "bottom",
+                "showLegend": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-9": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_tup_returned{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}} - returned"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "B",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_tup_fetched{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}} - fetched"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "C",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_tup_inserted{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}} - inserted"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "D",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_tup_updated{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}} - updated"
+                    },
+                    "version": "v0"
+                  }
+                }
+              },
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "E",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "sum by (source_region, dbname) (rate(pgwatch_db_stats_tup_deleted{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+                      "legendFormat": "{{source_region}} / {{dbname}} - deleted"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Database activity: tuples returned, fetched, inserted, updated, deleted",
+        "id": 9,
+        "links": [],
+        "title": "Tuple activity",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 10,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                },
+                "unit": "rps"
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [],
+                "displayMode": "list",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "bottom",
+                "showLegend": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-11": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "pgwatch_backends_longest_tx_seconds{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Longest running transaction in seconds",
+        "id": 11,
+        "links": [],
+        "title": "Longest transaction",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "bars",
+                  "fillOpacity": 100,
+                  "gradientMode": "opacity",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                },
+                "unit": "s"
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "lastNotNull",
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Max",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-12": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "pgwatch_backends_active{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Number of active database sessions",
+        "id": 12,
+        "links": [],
+        "title": "Active sessions",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "line",
+                  "fillOpacity": 0,
+                  "gradientMode": "none",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 5,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "decimals": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "lastNotNull",
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Max",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "panel-19": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "refId": "A",
+                  "query": {
+                    "datasource": {
+                      "name": "afq6r85ebh6v4c"
+                    },
+                    "group": "grafana-amazonprometheus-datasource",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "expr": "pgwatch_kpi_active_backends{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
+                    },
+                    "version": "v0"
+                  }
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "active — backend is currently active",
+        "id": 19,
+        "links": [],
+        "title": "Active sessions",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "version": "13.1.0",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "color": {
+                  "mode": "palette-classic"
+                },
+                "custom": {
+                  "axisBorderShow": false,
+                  "axisCenteredZero": false,
+                  "axisColorMode": "text",
+                  "axisLabel": "",
+                  "axisPlacement": "auto",
+                  "barAlignment": 0,
+                  "barWidthFactor": 0.6,
+                  "drawStyle": "bars",
+                  "fillOpacity": 100,
+                  "gradientMode": "opacity",
+                  "hideFrom": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  },
+                  "insertNulls": false,
+                  "lineInterpolation": "linear",
+                  "lineWidth": 1,
+                  "pointSize": 3,
+                  "scaleDistribution": {
+                    "type": "linear"
+                  },
+                  "showPoints": "never",
+                  "showValues": false,
+                  "spanNulls": true,
+                  "stacking": {
+                    "group": "A",
+                    "mode": "none"
+                  },
+                  "thresholdsStyle": {
+                    "mode": "off"
+                  }
+                },
+                "decimals": 0,
+                "min": 0,
+                "thresholds": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                },
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {
+              "annotations": {
+                "clustering": -1,
+                "multiLane": false
+              },
+              "legend": {
+                "calcs": [
+                  "lastNotNull",
+                  "max"
+                ],
+                "displayMode": "table",
+                "enableFacetedFilter": false,
+                "overflow": "ellipsis",
+                "placement": "right",
+                "showLegend": true,
+                "sortBy": "Max",
+                "sortDesc": true
+              },
+              "tooltip": {
+                "hideZeros": false,
+                "mode": "single",
+                "sort": "none"
+              }
+            }
+          }
         }
       }
     },
@@ -541,6 +1288,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -548,12 +1296,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "sum by (dbname) (pgwatch_locks_count{dbname=~\"$dbname\", mode=\"ExclusiveLock\"})",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "sum by (source_region, dbname) (pgwatch_locks_count{source_region=~\"$source_region\",dbname=~\"$dbname\", mode=\"ExclusiveLock\"})",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -568,6 +1315,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -651,8 +1399,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -667,6 +1414,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -674,12 +1422,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_backends_waiting{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_backends_waiting{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -694,6 +1441,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -777,8 +1525,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -793,6 +1540,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -800,12 +1548,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "rate(pgwatch_db_stats_xact_rollback{dbname=~\"$dbname\"}[$agg_interval])",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "rate(pgwatch_db_stats_xact_rollback{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -820,6 +1567,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -903,8 +1651,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -919,6 +1666,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -926,12 +1674,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_backends_idleintransaction{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_backends_idleintransaction{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -946,6 +1693,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1029,8 +1777,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1045,6 +1792,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1052,12 +1800,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "rate(pgwatch_db_stats_blks_hit{dbname=~\"$dbname\"}[$agg_interval]) / (rate(pgwatch_db_stats_blks_hit{dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_blks_read{dbname=~\"$dbname\"}[$agg_interval])) * 100",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "rate(pgwatch_db_stats_blks_hit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]) / (rate(pgwatch_db_stats_blks_hit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])) * 100",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1072,6 +1819,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1156,8 +1904,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1172,6 +1919,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1179,12 +1927,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "rate(pgwatch_db_stats_temp_bytes{dbname=~\"$dbname\"}[$agg_interval])",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "rate(pgwatch_db_stats_temp_bytes{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1199,6 +1946,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1281,8 +2029,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1297,6 +2044,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1304,12 +2052,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "rate(pgwatch_wal_stats_wal_bytes_kb{dbname=~\"$dbname\"}[$agg_interval])",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "rate(pgwatch_wal_stats_wal_bytes_kb{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1324,6 +2071,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1406,8 +2154,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1422,6 +2169,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1429,12 +2177,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "rate(pgwatch_db_stats_blk_read_time{dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_blk_write_time{dbname=~\"$dbname\"}[$agg_interval])",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "rate(pgwatch_db_stats_blk_read_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]) + rate(pgwatch_db_stats_blk_write_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1449,6 +2196,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1531,8 +2279,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1547,6 +2294,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1554,12 +2302,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_wal_size_wal_file_count{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_wal_size_wal_file_count{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1574,6 +2321,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1651,8 +2399,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1667,6 +2414,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1674,12 +2422,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_replication_replay_lag_b{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_replication_replay_lag_b{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1694,6 +2441,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1771,8 +2519,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1787,6 +2534,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1794,12 +2542,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_db_size_size_b{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_db_size_size_b{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1814,6 +2561,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -1896,8 +2644,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -1912,6 +2659,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -1919,12 +2667,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "1 + pgwatch_postgres_role_in_recovery_int{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "1 + pgwatch_postgres_role_in_recovery_int{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -1939,6 +2686,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -2032,8 +2780,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -2048,6 +2795,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -2055,12 +2803,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_datfrozenxid_datminmxid_age{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_datfrozenxid_datminmxid_age{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -2075,6 +2822,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -2155,8 +2903,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -2171,6 +2918,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -2178,12 +2926,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "pgwatch_datfrozenxid_datfrozenxid_age{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "pgwatch_datfrozenxid_datfrozenxid_age{source_region=~\"$source_region\",dbname=~\"$dbname\"}",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -2198,6 +2945,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -2278,132 +3026,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-4": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "pgwatch_db_stats_numbackends{dbname=~\"$dbname\"}",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
           }
-        },
-        "description": "Number of active database connections",
-        "id": 4,
-        "links": [],
-        "title": "Total sessions (numbackends)",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 0,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "decimals": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "lastNotNull",
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Max",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
         }
       }
     },
@@ -2418,6 +3041,7 @@
                 "kind": "PanelQuery",
                 "spec": {
                   "hidden": false,
+                  "refId": "A",
                   "query": {
                     "datasource": {
                       "name": "afq6r85ebh6v4c"
@@ -2425,12 +3049,11 @@
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
-                      "expr": "increase(pgwatch_db_stats_sessions{dbname=~\"$dbname\"}[$agg_interval])",
-                      "legendFormat": "{{dbname}}"
+                      "expr": "increase(pgwatch_db_stats_sessions{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])",
+                      "legendFormat": "{{source_region}} / {{dbname}}"
                     },
                     "version": "v0"
-                  },
-                  "refId": "A"
+                  }
                 }
               }
             ],
@@ -2445,6 +3068,7 @@
         "vizConfig": {
           "group": "timeseries",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {
@@ -2522,8 +3146,7 @@
                 "sort": "none"
               }
             }
-          },
-          "version": "13.1.0"
+          }
         }
       }
     },
@@ -2546,6 +3169,7 @@
         "vizConfig": {
           "group": "text",
           "kind": "VizConfig",
+          "version": "13.1.0",
           "spec": {
             "fieldConfig": {
               "defaults": {},
@@ -2560,631 +3184,7 @@
               "content": "## Brought to you by\n\n<a href=\"https://www.cybertec-postgresql.com/en/\">\n  <img src=\"https://cdn.jsdelivr.net/gh/cybertec-postgresql/pgwatch@master/docs/gallery/cybertec-logo-white-blue.svg\" alt=\"Cybertec – The PostgreSQL Database Company\" width=\"600\" />\n</a>",
               "mode": "markdown"
             }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-5": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
           }
-        },
-        "description": "Based on pg_stat_statements.calls",
-        "id": 5,
-        "links": [],
-        "title": "QPS (queries per second)",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 20,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "decimals": 0,
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                },
-                "unit": "short"
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Mean",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-7": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$agg_interval])) / sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}}"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "Average query execution time",
-        "id": 7,
-        "links": [],
-        "title": "Average query runtime",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 0,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "decimals": 1,
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                },
-                "unit": "ms"
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [
-                  "mean",
-                  "max"
-                ],
-                "displayMode": "table",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "right",
-                "showLegend": true,
-                "sortBy": "Mean",
-                "sortDesc": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-8": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (pgwatch_backends_active{dbname=~\"$dbname\"})",
-                      "legendFormat": "{{dbname}} - active"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (pgwatch_backends_idle{dbname=~\"$dbname\"})",
-                      "legendFormat": "{{dbname}} - idle"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "B"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (pgwatch_backends_idleintransaction{dbname=~\"$dbname\"})",
-                      "legendFormat": "{{dbname}} - idle in transaction"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "C"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (pgwatch_backends_waiting{dbname=~\"$dbname\"})",
-                      "legendFormat": "{{dbname}} - waiting"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "D"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "Database connection states breakdown",
-        "id": 8,
-        "links": [],
-        "title": "Backend states",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 10,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "normal"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                }
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [],
-                "displayMode": "list",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "bottom",
-                "showLegend": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
-        }
-      }
-    },
-    "panel-9": {
-      "kind": "Panel",
-      "spec": {
-        "data": {
-          "kind": "QueryGroup",
-          "spec": {
-            "queries": [
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_tup_returned{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}} - returned"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "A"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_tup_fetched{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}} - fetched"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "B"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_tup_inserted{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}} - inserted"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "C"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_tup_updated{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}} - updated"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "D"
-                }
-              },
-              {
-                "kind": "PanelQuery",
-                "spec": {
-                  "hidden": false,
-                  "query": {
-                    "datasource": {
-                      "name": "afq6r85ebh6v4c"
-                    },
-                    "group": "grafana-amazonprometheus-datasource",
-                    "kind": "DataQuery",
-                    "spec": {
-                      "expr": "sum by (dbname) (rate(pgwatch_db_stats_tup_deleted{dbname=~\"$dbname\"}[$agg_interval]))",
-                      "legendFormat": "{{dbname}} - deleted"
-                    },
-                    "version": "v0"
-                  },
-                  "refId": "E"
-                }
-              }
-            ],
-            "queryOptions": {},
-            "transformations": []
-          }
-        },
-        "description": "Database activity: tuples returned, fetched, inserted, updated, deleted",
-        "id": 9,
-        "links": [],
-        "title": "Tuple activity",
-        "vizConfig": {
-          "group": "timeseries",
-          "kind": "VizConfig",
-          "spec": {
-            "fieldConfig": {
-              "defaults": {
-                "color": {
-                  "mode": "palette-classic"
-                },
-                "custom": {
-                  "axisBorderShow": false,
-                  "axisCenteredZero": false,
-                  "axisColorMode": "text",
-                  "axisLabel": "",
-                  "axisPlacement": "auto",
-                  "barAlignment": 0,
-                  "barWidthFactor": 0.6,
-                  "drawStyle": "line",
-                  "fillOpacity": 10,
-                  "gradientMode": "none",
-                  "hideFrom": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  },
-                  "insertNulls": false,
-                  "lineInterpolation": "linear",
-                  "lineWidth": 1,
-                  "pointSize": 5,
-                  "scaleDistribution": {
-                    "type": "linear"
-                  },
-                  "showPoints": "never",
-                  "showValues": false,
-                  "spanNulls": true,
-                  "stacking": {
-                    "group": "A",
-                    "mode": "none"
-                  },
-                  "thresholdsStyle": {
-                    "mode": "off"
-                  }
-                },
-                "min": 0,
-                "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 80
-                    }
-                  ]
-                },
-                "unit": "rps"
-              },
-              "overrides": []
-            },
-            "options": {
-              "annotations": {
-                "clustering": -1,
-                "multiLane": false
-              },
-              "legend": {
-                "calcs": [],
-                "displayMode": "list",
-                "enableFacetedFilter": false,
-                "overflow": "ellipsis",
-                "placement": "bottom",
-                "showLegend": true
-              },
-              "tooltip": {
-                "hideZeros": false,
-                "mode": "single",
-                "sort": "none"
-              }
-            }
-          },
-          "version": "13.1.0"
         }
       }
     }
@@ -3567,12 +3567,58 @@
       "kind": "QueryVariable",
       "spec": {
         "allowCustomValue": true,
-        "current": {},
-        "definition": "label_values(dbname)",
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
         "hide": "dontHide",
-        "includeAll": false,
+        "includeAll": true,
+        "label": "Source Region",
+        "multi": true,
+        "name": "source_region",
+        "options": [],
+        "query": {
+          "datasource": {
+            "name": "afq6r85ebh6v4c"
+          },
+          "group": "grafana-amazonprometheus-datasource",
+          "kind": "DataQuery",
+          "spec": {
+            "qryType": 1,
+            "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "version": "v0"
+        },
+        "refresh": "onDashboardLoad",
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": "alphabeticalAsc"
+      }
+    },
+    {
+      "kind": "QueryVariable",
+      "spec": {
+        "allowCustomValue": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=~\"$source_region\"}, dbname)",
+        "hide": "dontHide",
+        "includeAll": true,
         "label": "Database",
-        "multi": false,
+        "multi": true,
         "name": "dbname",
         "options": [],
         "query": {
@@ -3583,12 +3629,12 @@
           "kind": "DataQuery",
           "spec": {
             "qryType": 1,
-            "query": "label_values(dbname)",
+            "query": "label_values(pgwatch_db_stats_xact_commit{source_region=~\"$source_region\"}, dbname)",
             "refId": "PrometheusVariableQueryEditor-VariableQuery"
           },
           "version": "v0"
         },
-        "refresh": "onDashboardLoad",
+        "refresh": "onTimeRangeChanged",
         "regex": "",
         "regexApplyTo": "value",
         "skipUrlSync": false,
@@ -3609,7 +3655,7 @@
         "multi": false,
         "name": "agg_interval",
         "options": [],
-        "query": "1m,5m,10m,30m,1h",
+        "query": "2m,5m,10m,30m,1h",
         "skipUrlSync": false,
         "valuesFormat": "csv"
       }

@@ -38,7 +38,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Checkpoint frequency and types",
       "fieldConfig": {
@@ -123,23 +122,23 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_num_timed{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Timed checkpoints",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_num_timed{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Timed checkpoints",
           "refId": "A"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_num_requested{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Requested checkpoints",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_num_requested{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Requested checkpoints",
           "refId": "B"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_restartpoints_timed{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Timed restartpoints",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_restartpoints_timed{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Timed restartpoints",
           "refId": "C"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_restartpoints_req{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Requested restartpoints",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_restartpoints_req{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Requested restartpoints",
           "refId": "D"
         }
       ],
@@ -149,7 +148,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Time spent writing and syncing during checkpoints",
       "fieldConfig": {
@@ -234,13 +232,13 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_write_time{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Write time",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_write_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Write time",
           "refId": "A"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_sync_time{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Sync time",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_sync_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Sync time",
           "refId": "B"
         }
       ],
@@ -250,7 +248,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Buffers written during checkpoints",
       "fieldConfig": {
@@ -335,13 +332,13 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_buffers_written{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Checkpointer buffers written",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_buffers_written{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Checkpointer buffers written",
           "refId": "A"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_checkpointer_slru_written{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - SLRU buffers written",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_checkpointer_slru_written{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - SLRU buffers written",
           "refId": "B"
         }
       ],
@@ -364,7 +361,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Background writer buffer allocation and cleaning activity",
       "fieldConfig": {
@@ -449,13 +445,13 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_bgwriter_buffers_alloc{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Buffers allocated",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_bgwriter_buffers_alloc{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Buffers allocated",
           "refId": "A"
         },
         {
-          "expr": "sum by (dbname) (rate(pgwatch_bgwriter_buffers_clean{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - Buffers cleaned",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_bgwriter_buffers_clean{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - Buffers cleaned",
           "refId": "B"
         }
       ],
@@ -465,7 +461,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Background writer halt events due to too many buffers being written",
       "fieldConfig": {
@@ -554,8 +549,8 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_bgwriter_maxwritten_clean{dbname=~\"$dbname\"}[$agg_interval]))",
-          "legendFormat": "{{dbname}} - BgWriter halts",
+          "expr": "sum by (source_region, dbname) (rate(pgwatch_bgwriter_maxwritten_clean{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
+          "legendFormat": "{{source_region}} / {{dbname}} - BgWriter halts",
           "refId": "A"
         }
       ],
@@ -578,7 +573,6 @@
     {
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
-       
       },
       "description": "Key checkpoint metrics as single values",
       "fieldConfig": {
@@ -673,22 +667,22 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "sum(rate(pgwatch_checkpointer_num_timed{dbname=~\"$dbname\"}[$agg_interval])) * 60",
+          "expr": "sum(rate(pgwatch_checkpointer_num_timed{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])) * 60",
           "legendFormat": "Timed checkpoints/min",
           "refId": "A"
         },
         {
-          "expr": "sum(rate(pgwatch_checkpointer_num_requested{dbname=~\"$dbname\"}[$agg_interval])) * 60",
+          "expr": "sum(rate(pgwatch_checkpointer_num_requested{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])) * 60",
           "legendFormat": "Requested checkpoints/min",
           "refId": "B"
         },
         {
-          "expr": "sum(rate(pgwatch_bgwriter_maxwritten_clean{dbname=~\"$dbname\"}[$agg_interval])) * 60",
+          "expr": "sum(rate(pgwatch_bgwriter_maxwritten_clean{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])) * 60",
           "legendFormat": "BgWriter halts/min",
           "refId": "C"
         },
         {
-          "expr": "sum(rate(pgwatch_bgwriter_buffers_alloc{dbname=~\"$dbname\"}[$agg_interval]))",
+          "expr": "sum(rate(pgwatch_bgwriter_buffers_alloc{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval]))",
           "legendFormat": "Buffer allocations/sec",
           "refId": "D"
         }
@@ -707,22 +701,53 @@
     "list": [
       {
         "current": {
-          "selected": false,
-          "text": "All",
-          "value": "$__all"
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
         },
         "datasource": {
           "type": "grafana-amazonprometheus-datasource"
         },
-        "definition": "label_values(dbname)",
+        "definition": "label_values(pgwatch_checkpointer_num_timed, source_region)",
         "hide": 0,
-        "includeAll": false,
+        "includeAll": true,
+        "label": "Source Region",
+        "multi": true,
+        "name": "source_region",
+        "options": [],
+        "query": "label_values(pgwatch_checkpointer_num_timed, source_region)",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "grafana-amazonprometheus-datasource"
+        },
+        "definition": "label_values(pgwatch_checkpointer_num_timed{source_region=~\"$source_region\"}, dbname)",
+        "hide": 0,
+        "includeAll": true,
         "label": "Database",
-        "multi": false,
+        "multi": true,
         "name": "dbname",
         "options": [],
-        "query": "label_values(dbname)",
-        "refresh": 1,
+        "query": "label_values(pgwatch_checkpointer_num_timed{source_region=~\"$source_region\"}, dbname)",
+        "refresh": 2,
         "regex": "",
         "skipUrlSync": false,
         "sort": 1,
@@ -742,8 +767,8 @@
         "options": [
           {
             "selected": false,
-            "text": "1m",
-            "value": "1m"
+            "text": "2m",
+            "value": "2m"
           },
           {
             "selected": true,
@@ -766,7 +791,7 @@
             "value": "1h"
           }
         ],
-        "query": "1m,5m,10m,30m,1h",
+        "query": "2m,5m,10m,30m,1h",
         "queryValue": "",
         "skipUrlSync": false,
         "type": "custom"
@@ -781,6 +806,6 @@
   "timezone": "",
   "title": "Checkpointer & BgWriter Stats (Prometheus)",
   "uid": "checkpointer-bgwriter-stats-prometheus",
-  "version": 1,
+  "version": 2,
   "weekStart": ""
 }
